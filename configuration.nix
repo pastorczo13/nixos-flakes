@@ -1,4 +1,6 @@
-
+# Edit this configuration file to define what should be installed on
+# your system. Help is available in the configuration.nix(5) man page, on
+# https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 { config, pkgs, ... }:
 
@@ -43,6 +45,13 @@ nixpkgs.config.permittedInsecurePackages = [
   };
 
 
+fileSystems."/mnt/games" = {
+  device = "/dev/disk/by-uuid/e5e4a7f7-e5ee-4252-8dce-50be6e202349";
+  fsType = "ext4";
+  options = [ "nofail" ];
+};   
+
+
 
   # Enable the X11 windowing system.
     services.xserver.enable = true;
@@ -52,17 +61,19 @@ nixpkgs.config.permittedInsecurePackages = [
   # services.displayManager.sddm.wayland.enable = true;
 
   # Enable Cosmic
-  services.displayManager.cosmic-greeter.enable = true;
-  services.desktopManager.cosmic.enable = true;
+  # services.displayManager.cosmic-greeter.enable = true;
+  # services.desktopManager.cosmic.enable = true;
 
+  # OXWM
+   services.xserver.windowManager.oxwm.enable = true;
 
   # Enable the Budgie Desktop environment.
   # services.xserver.displayManager.lightdm.enable = true;
   # services.desktopManager.budgie.enable = true;
 
   # Enable the Cinnamon Desktop Evironment
-  # services.xserver.displayManager.lightdm.enable = true;
-  # services.xserver.desktopManager.cinnamon.enable = true;
+   services.xserver.displayManager.lightdm.enable = true;
+   services.xserver.desktopManager.cinnamon.enable = true;
 
   # Enable the MATE Desktop Environment
   # services.xserver.displayManager.lightdm.enable = true;
@@ -73,19 +84,6 @@ nixpkgs.config.permittedInsecurePackages = [
   # i3wm
   # services.xserver.windowManager.i3.enable = true;
 
-  # hyprland
-  # programs.hyprland.enable = true;
-  # programs.hyprland.systemd.setPath.enable = lib.versionOlder cfg.package.version "0.41.2";
-  # programs.iio-hyprland.enable = false;
-  # services.hypridle.enable = false;
-  # programs.hyprlock.enable = false;
-  # programs.uwsm.enable = false;
-  # programs.hyprland.xwayland.enable = true;
-  # programs.hyprland.portalPackage = pkgs.xdg-desktop-portal-hyprland;
-  # programs.iio-hyprland.package = pkgs.iio-hyprland;
-  # programs.hyprland.withUWSM = false;
-  # programs.hyprland.package = pkgs.hyprland;
-  # services.displayManager.dms-greeter.compositor.hyprland
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -152,17 +150,14 @@ nixpkgs.config.permittedInsecurePackages = [
   wget
   fastfetch
   gamemode
-  protonup-qt
+  protonplus
   calibre
-  vivaldi
-  libreoffice-stable
+  libreoffice-qt
   gimp
-  vivaldi-ffmpeg-codecs
   kitty
   wine
   dxvk_2
   vlc
-  discord
   adwsteamgtk
   nheko
 # mate-tweak
@@ -176,20 +171,19 @@ nixpkgs.config.permittedInsecurePackages = [
   p7zip
   caja-extensions
   gnome-disk-utility
+  brave-origin
   steamcmd
   steam-run
-  openshot-qt
   rofi
- # hyprpaper
- # hyprpicker
- # hyprlauncher
- # hypridle
- # hyprlock
- # xdg-desktop-portal-hyprland
- # hyprsysteminfo
- # hyprsunset
- # hyprpolkitagent
- # hyprshutdown
+  lutris
+# mate-terminal
+  feh
+  kdePackages.okular
+  aspell
+  aspellDicts.en
+  gspell
+  hunspell
+  hunspellDicts.en_US 
  ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -238,6 +232,6 @@ nixpkgs.config.permittedInsecurePackages = [
   # and migrated your data accordingly.
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 
 }
